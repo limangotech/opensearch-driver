@@ -14,9 +14,9 @@ import (
 )
 
 const (
-	nullVersion                     = -1
-	versionIndexName                = ".migrations"
-	errTemplateUnsupportedOperation = "unsupported operation '%s'"
+	nullVersion                     int64 = -1
+	versionIndexName                      = ".migrations"
+	errTemplateUnsupportedOperation       = "unsupported operation '%s'"
 )
 
 type OpenSearch struct {
@@ -113,7 +113,7 @@ func (o *OpenSearch) SetVersion(version int, dirty bool) error {
 }
 
 //nolint:nonamedreturns
-func (o *OpenSearch) Version() (version int, dirty bool, err error) {
+func (o *OpenSearch) Version() (version int64, dirty bool, err error) {
 	if err = o.manager.Upsert(versionIndexName); err != nil {
 		return nullVersion, false, fmt.Errorf("could not upsert migrations index: %w", err)
 	}
